@@ -43,6 +43,9 @@ jobs:
           --geosite-output publish/xray_config/friends-proxy-geosite.dat
           --geoip-output publish/xray_config/friends-proxy-geoip.dat
 
+      - name: Build Podkop lists from domain_custom.list
+        run: python3 source/xray/build_podkop_lists.py publish/domain_custom.list
+
       - name: Write routing-data checksums
         working-directory: publish
         run: |
@@ -53,6 +56,7 @@ jobs:
         working-directory: publish
         run: |
           git add xray_config/friends-geoip.dat xray_config/friends-proxy-geosite.dat xray_config/friends-proxy-geoip.dat xray_config/friends-proxy-geosite.dat.sha256 xray_config/friends-proxy-geoip.dat.sha256
+          git add custom-domains.json custom-subnets.txt
           if git diff --cached --quiet; then
             echo "No routing-data changes."
             exit 0

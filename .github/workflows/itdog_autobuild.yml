@@ -72,12 +72,29 @@ jobs:
                 done > "list_config/${name}.list"
           done
 
+      - name: Обновляем Spotify.list из blackmatrix7
+        run: |
+          url="https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Spotify/Spotify.list"
+          download="$RUNNER_TEMP/Spotify.list"
+          if curl -fsSL --retry 3 "$url" -o "$download" &&
+             awk '
+               /^# TOTAL: [0-9]+[[:space:]]*$/ { total = $3 }
+               /^[[:space:]]*(#|$)/ { next }
+               /^[A-Z][A-Z0-9-]*,.+/ { rules++; next }
+               { invalid = 1 }
+               END { exit !(rules > 0 && !invalid && (total == "" || rules == total)) }
+             ' "$download"; then
+            mv "$download" Spotify.list
+          else
+            echo "::warning::Не удалось получить корректный Spotify.list. Сохраняем предыдущую версию."
+          fi
+
       - name: Коммитим изменения в ветку files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          git add yaml_config/*.yaml list_config/*.list
+          git add yaml_config/*.yaml list_config/*.list Spotify.list
 
           if git diff --cached --quiet; then
             echo "Файлы не изменились — пропускаем коммит."
