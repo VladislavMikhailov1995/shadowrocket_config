@@ -34,6 +34,7 @@ IP_SOURCES = {
 # entries are parsed strictly, so a source-format change cannot silently add
 # malformed rules to the routing data.
 SHADOWROCKET_SOURCES = {
+    "CUSTOM": "https://raw.githubusercontent.com/VladislavMikhailov1995/shadowrocket_config/refs/heads/files/domain_custom.list",
     "SPOTIFY": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Spotify/Spotify.list",
 }
 
