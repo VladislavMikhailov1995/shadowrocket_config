@@ -1,6 +1,9 @@
 DOMAIN-SUFFIX,netacad.com
 DOMAIN-SUFFIX,thehuntersdream.com
 
+# Apple Siri & Dictation
+DOMAIN,guzzoni.apple.com
+
 # NAME: Spotify
 # AUTHOR: blackmatrix7
 # REPO: https://github.com/blackmatrix7/ios_rule_script
