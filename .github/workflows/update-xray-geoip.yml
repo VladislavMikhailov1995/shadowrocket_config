@@ -37,11 +37,12 @@ jobs:
           python3 source/xray/build_geoip.py
           --output publish/xray_config/friends-geoip.dat
 
-      - name: Build static-profile routing data
+      - name: Build static-profile routing data and Prizrak-Box providers
         run: >-
           python3 source/xray/build_routing_data.py
           --geosite-output publish/xray_config/friends-proxy-geosite.dat
           --geoip-output publish/xray_config/friends-proxy-geoip.dat
+          --prizrak-output-dir publish/prizrak-box
 
       - name: Build Podkop lists from domain_custom.list
         run: python3 source/xray/build_podkop_lists.py publish/domain_custom.list
@@ -57,6 +58,7 @@ jobs:
         run: |
           git add xray_config/friends-geoip.dat xray_config/friends-proxy-geosite.dat xray_config/friends-proxy-geoip.dat xray_config/friends-proxy-geosite.dat.sha256 xray_config/friends-proxy-geoip.dat.sha256
           git add custom-domains.json custom-subnets.txt
+          git add prizrak-box/proxy-domains.txt prizrak-box/proxy-ips.txt
           if git diff --cached --quiet; then
             echo "No routing-data changes."
             exit 0

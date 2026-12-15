@@ -12,12 +12,6 @@ profile:
   store-selected: true
   store-fake-ip: true
   smart-collector-size: 100
-geodata-mode: true
-geodata-loader: memconservative
-geo-auto-update: false
-geox-url:
-  geoip: https://raw.githubusercontent.com/VladislavMikhailov1995/shadowrocket_config/files/xray_config/friends-proxy-geoip.dat#prizrak=1241936d
-  geosite: https://raw.githubusercontent.com/VladislavMikhailov1995/shadowrocket_config/files/xray_config/friends-proxy-geosite.dat#prizrak=1241936d
 sniffer:
   enable: true
   force-dns-mapping: true
@@ -60,7 +54,7 @@ dns:
   nameserver:
   - "https://cloudflare-dns.com/dns-query#\U0001F47BPROXY"
   nameserver-policy:
-    geosite:proxy:
+    rule-set:friends-domains:
     - "https://cloudflare-dns.com/dns-query#\U0001F47BPROXY"
     rule-set:proxy-domains:
     - "https://cloudflare-dns.com/dns-query#\U0001F47BPROXY"
@@ -100,6 +94,20 @@ proxy-groups:
   remnawave:
     include-proxies: false
 rule-providers:
+  friends-domains:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/VladislavMikhailov1995/shadowrocket_config/files/prizrak-box/proxy-domains.txt
+    path: ./rule-sets/friends-proxy-domains.txt
+    interval: 3600
+  friends-ips:
+    type: http
+    behavior: ipcidr
+    format: text
+    url: https://raw.githubusercontent.com/VladislavMikhailov1995/shadowrocket_config/files/prizrak-box/proxy-ips.txt
+    path: ./rule-sets/friends-proxy-ips.txt
+    interval: 3600
   direct-ips:
     type: inline
     behavior: ipcidr
@@ -120,8 +128,8 @@ rule-providers:
     - ipapi.co
     - ipinfo.io
 rules:
-- "GEOSITE,proxy,\U0001F47BPROXY"
+- "RULE-SET,friends-domains,\U0001F47BPROXY"
 - "RULE-SET,proxy-domains,\U0001F47BPROXY"
 - "RULE-SET,direct-ips,\U0001F47BNO_VPN"
-- "GEOIP,proxy,\U0001F47BPROXY"
+- "RULE-SET,friends-ips,\U0001F47BPROXY"
 - "MATCH,\U0001F47BNO_VPN"

@@ -1,6 +1,6 @@
 
 #!/usr/bin/env python3
-"""Build OneXray GeoSite/GeoIP DAT files with one stable PROXY category.
+"""Build OneXray DAT files and Prizrak-Box providers from the same PROXY rules.
 
 Clients permanently reference PROXY. Add source URLs below to expand VPN
 routing without editing or reimporting their OneXray JSON profile.
@@ -42,6 +42,11 @@ DOMAIN_PLAIN = 0
 DOMAIN_ROOT = 2
 DOMAIN_FULL = 3
 DomainRule = tuple[int, str]
+DOMAIN_TYPES = {
+    "DOMAIN": DOMAIN_FULL,
+    "DOMAIN-SUFFIX": DOMAIN_ROOT,
+    "DOMAIN-KEYWORD": DOMAIN_PLAIN,
+}
 
 
 def varint(value: int) -> bytes:
@@ -94,11 +99,6 @@ def shadowrocket_rules(
     """Parse the routing forms that can safely be represented in Xray DAT."""
     domain_values: set[DomainRule] = set()
     ip_values: set[ipaddress.IPv4Network | ipaddress.IPv6Network] = set()
-    domain_types = {
-        "DOMAIN": DOMAIN_FULL,
-        "DOMAIN-SUFFIX": DOMAIN_ROOT,
-        "DOMAIN-KEYWORD": DOMAIN_PLAIN,
-    }
     ignored_types = {"USER-AGENT"}
 
     for line_number, line in enumerate(lines(url), start=1):
@@ -110,10 +110,10 @@ def shadowrocket_rules(
 
         rule_type = rule_type.strip().upper()
         value = raw_value.split(",", maxsplit=1)[0].strip()
-        if rule_type in domain_types:
+        if rule_type in DOMAIN_TYPES:
             if not value or "," in value:
                 raise ValueError(f"{url}:{line_number}: invalid domain {value!r}")
-            domain_values.add((domain_types[rule_type], value.lstrip(".").lower()))
+            domain_values.add((DOMAIN_TYPES[rule_type], value.lstrip(".").lower()))
         elif rule_type in {"IP-CIDR", "IP-CIDR6"}:
             try:
                 ip_values.add(ipaddress.ip_network(value, strict=True))
@@ -159,10 +159,30 @@ def write_atomically(path: Path, data: bytes) -> None:
     os.replace(temporary_path, path)
 
 
+def write_prizrak_providers(
+    directory: Path,
+    domain_values: set[DomainRule],
+    ip_values: set[ipaddress.IPv4Network | ipaddress.IPv6Network],
+) -> None:
+    """Write Mihomo text providers with classical domain rules and plain CIDRs."""
+    if not domain_values or not ip_values:
+        raise ValueError("Refusing to publish an empty Prizrak-Box provider")
+    names = {code: name for name, code in DOMAIN_TYPES.items()}
+    rules = []
+    for code, value in sorted(domain_values, key=lambda item: (item[1], item[0])):
+        if not value or "," in value or "#" in value or any(c.isspace() for c in value):
+            raise ValueError(f"Invalid Prizrak-Box domain rule: {value!r}")
+        rules.append(f"{names[code]},{value}\n")
+    cidrs = "".join(f"{network}\n" for network in sorted(ip_values, key=network_sort_key))
+    write_atomically(directory / "proxy-domains.txt", "".join(rules).encode("utf-8"))
+    write_atomically(directory / "proxy-ips.txt", cidrs.encode("ascii"))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--geosite-output", type=Path, required=True)
     parser.add_argument("--geoip-output", type=Path, required=True)
+    parser.add_argument("--prizrak-output-dir", type=Path)
     args = parser.parse_args()
 
     domain_values = set().union(*(domains(url) for url in DOMAIN_SOURCES.values()))
@@ -175,6 +195,8 @@ def main() -> None:
     geoip_data = build_geoip(ip_values)
     write_atomically(args.geosite_output, geosite_data)
     write_atomically(args.geoip_output, geoip_data)
+    if args.prizrak_output_dir is not None:
+        write_prizrak_providers(args.prizrak_output_dir, domain_values, ip_values)
 
     print(f"PROXY domains: {len(domain_values)}")
     print(f"PROXY CIDRs: {len(ip_values)}")
