@@ -1,0 +1,33 @@
+{
+  "Name": "howvrot_routing_17.12.2026 04:51",
+  "LastUpdated": "1797472288",
+  "GlobalProxy": "false",
+  "RemoteDNSType": "DoH",
+  "RemoteDNSDomain": "https://common.dot.dns.yandex.net/dns-query",
+  "RemoteDNSIP": "77.88.8.8",
+  "DomesticDNSType": "DoH",
+  "DomesticDNSDomain": "https://common.dot.dns.yandex.net/dns-query",
+  "DomesticDNSIP": "77.88.8.8",
+  "Geoipurl": "https://raw.githubusercontent.com/VladislavMikhailov1995/shadowrocket_config/files/xray_config/friends-proxy-geoip.dat",
+  "Geositeurl": "https://raw.githubusercontent.com/VladislavMikhailov1995/shadowrocket_config/files/xray_config/friends-proxy-geosite.dat",
+  "DnsHosts": {
+    "common.dot.dns.yandex.net": "77.88.8.8"
+  },
+  "DirectSites": [],
+  "DirectIp": [],
+  "ProxySites": [
+    "full:ipwhois.app",
+    "full:ipwho.is",
+    "full:api.ip.sb",
+    "full:ipapi.co",
+    "full:ipinfo.io",
+    "geosite:PROXY"
+  ],
+  "ProxyIp": [
+    "geoip:PROXY"
+  ],
+  "BlockSites": [],
+  "BlockIp": [],
+  "DomainStrategy": "IPIfNonMatch",
+  "FakeDNS": "true"
+}
