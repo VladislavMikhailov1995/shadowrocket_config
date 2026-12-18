@@ -284,6 +284,7 @@ DOMAIN-SUFFIX,downloads.intercomcdn.com
 DOMAIN-SUFFIX,doxa.team
 DOMAIN-SUFFIX,dpidetector.org
 DOMAIN-SUFFIX,dreamhost.com
+DOMAIN-SUFFIX,dsmap.link
 DOMAIN-SUFFIX,dub.sh
 DOMAIN-SUFFIX,ducati.com
 DOMAIN-SUFFIX,dumka.media
