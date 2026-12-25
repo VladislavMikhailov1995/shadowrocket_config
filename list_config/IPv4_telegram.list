@@ -1,10 +1,16 @@
-IP-CIDR,5.28.192.0/18
-IP-CIDR,91.105.192.0/23
-IP-CIDR,91.108.4.0/22
-IP-CIDR,91.108.8.0/21
-IP-CIDR,91.108.16.0/21
-IP-CIDR,91.108.56.0/22
-IP-CIDR,95.161.64.0/20
-IP-CIDR,149.154.160.0/20
-IP-CIDR,185.76.151.0/24
-IP-CIDR,194.221.0.0/16
+DOMAIN-SUFFIX,<?xml version="1.0" encoding="utf-8"?>
+DOMAIN-SUFFIX,<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+DOMAIN-SUFFIX,"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+DOMAIN-SUFFIX,<html>
+DOMAIN-SUFFIX,<head>
+DOMAIN-SUFFIX,<title>503 Backend.max_conn reached</title>
+DOMAIN-SUFFIX,</head>
+DOMAIN-SUFFIX,<body>
+DOMAIN-SUFFIX,<h1>Error 503 Backend.max_conn reached</h1>
+DOMAIN-SUFFIX,<p>Backend.max_conn reached</p>
+DOMAIN-SUFFIX,<h3>Error 54113</h3>
+DOMAIN-SUFFIX,<p>Details: cache-bur-kbur8200145-BUR 1798174328 704359426</p>
+DOMAIN-SUFFIX,<hr>
+DOMAIN-SUFFIX,<p>Varnish cache server</p>
+DOMAIN-SUFFIX,</body>
+DOMAIN-SUFFIX,</html>

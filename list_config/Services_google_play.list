@@ -1,12 +1,16 @@
-DOMAIN-SUFFIX,googleplay.com
-DOMAIN-SUFFIX,play-fe.googleapis.com
-DOMAIN-SUFFIX,play-games.googleusercontent.com
-DOMAIN-SUFFIX,play-lh.googleusercontent.com
-DOMAIN-SUFFIX,play.google.com
-DOMAIN-SUFFIX,play.googleapis.com
-DOMAIN-SUFFIX,lh3.googleusercontent.com
-DOMAIN-SUFFIX,connectivitycheck.gstatic.com
-DOMAIN-SUFFIX,android.clients.google.com
-DOMAIN-SUFFIX,prod-lt-playstoregatewayadapter-pa.googleapis.com
-DOMAIN-SUFFIX,beacons.gvt2.com
-DOMAIN-SUFFIX,gvt1.com
+DOMAIN-SUFFIX,<?xml version="1.0" encoding="utf-8"?>
+DOMAIN-SUFFIX,<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+DOMAIN-SUFFIX,"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+DOMAIN-SUFFIX,<html>
+DOMAIN-SUFFIX,<head>
+DOMAIN-SUFFIX,<title>503 Backend.max_conn reached</title>
+DOMAIN-SUFFIX,</head>
+DOMAIN-SUFFIX,<body>
+DOMAIN-SUFFIX,<h1>Error 503 Backend.max_conn reached</h1>
+DOMAIN-SUFFIX,<p>Backend.max_conn reached</p>
+DOMAIN-SUFFIX,<h3>Error 54113</h3>
+DOMAIN-SUFFIX,<p>Details: cache-bur-kbur8200043-BUR 1798174324 779407930</p>
+DOMAIN-SUFFIX,<hr>
+DOMAIN-SUFFIX,<p>Varnish cache server</p>
+DOMAIN-SUFFIX,</body>
+DOMAIN-SUFFIX,</html>
