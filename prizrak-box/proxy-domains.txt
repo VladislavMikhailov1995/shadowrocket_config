@@ -841,6 +841,7 @@ DOMAIN-SUFFIX,rbc.ua
 DOMAIN-SUFFIX,reactflow.dev
 DOMAIN-SUFFIX,realbooru.com
 DOMAIN-SUFFIX,realist.online
+DOMAIN-SUFFIX,recompachievements.org
 DOMAIN-SUFFIX,recraft.ai
 DOMAIN-SUFFIX,reddxxx.com
 DOMAIN-SUFFIX,redgifs.com
